@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  displayName  String
+  avatar       String?
+  xp           Int       @default(0)
+  rank         String    @default("Newcomer")
+  streak       Int       @default(0)
+  stepsToday   Int       @default(0)
+  isGuest      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  missions     Mission[]
+  posts        Post[]
+  comments     Comment[]
+}
+
+model Mission {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   // steps | medication | meal
+  target    Int
+  progress  Int      @default(0)
+  rewardXp  Int
+  completed Boolean  @default(false)
+  verified  Boolean  @default(false)
+  date      DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Post {
+  id        String    @id @default(cuid())
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  body      String
+  imageUrl  String?
+  likes     Int       @default(0)
+  createdAt DateTime  @default(now())
+  comments  Comment[]
+
+  @@index([createdAt])
+}
+
+model Comment {
+  id       String @id @default(cuid())
+  postId   String
+  post     Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  body     String
+  createdAt DateTime @default(now())
+}

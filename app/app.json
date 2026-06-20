@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "KasiQuest",
+    "slug": "kasiquest",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "kasiquest",
+    "ios": { "supportsTablet": true, "infoPlist": {
+      "NSCameraUsageDescription": "KasiQuest uses the camera to verify medication and meal missions.",
+      "NSPhotoLibraryUsageDescription": "KasiQuest may pick a profile avatar from your library (verification is camera-only).",
+      "NSHealthShareUsageDescription": "KasiQuest reads step counts to grow your township.",
+      "NSHealthUpdateUsageDescription": "KasiQuest reads step counts to grow your township."
+    }},
+    "android": { "adaptiveIcon": { "backgroundColor": "#0f1d12" } },
+    "plugins": ["expo-camera", "expo-pedometer"],
+    "extra": {
+      "apiBaseUrl": "http://localhost:4000"
+    }
+  }
+}
