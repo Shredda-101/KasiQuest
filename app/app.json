@@ -12,7 +12,7 @@
       "NSHealthShareUsageDescription": "KasiQuest reads step counts to grow your township.",
       "NSHealthUpdateUsageDescription": "KasiQuest reads step counts to grow your township."
     }},
-    "android": { "adaptiveIcon": { "backgroundColor": "#0f1d12" } },
+    "android": { "adaptiveIcon": { "backgroundColor": "#FFD6D6" } },
     "plugins": ["expo-camera", "expo-pedometer"],
     "extra": {
       "apiBaseUrl": "http://localhost:4000"
